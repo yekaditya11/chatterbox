@@ -1,0 +1,34 @@
+services:
+  tts-service:
+    image: travisvn/chatterbox-tts-api:latest
+    container_name: chatterbox-engine
+    ports:
+      - "4123:4123"
+    volumes:
+      - chatterbox_models:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [ gpu ]
+    environment:
+      - USE_MULTILINGUAL_MODEL=true
+    restart: unless-stopped
+
+  api-service:
+    build: .
+    container_name: chatterbox-streaming-api
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./voices:/app/voices:ro
+    depends_on:
+      - tts-service
+    environment:
+      - CHATTERBOX_URL=http://tts-service:4123/v1/audio/speech/stream/upload
+    restart: unless-stopped
+
+volumes:
+  chatterbox_models:
