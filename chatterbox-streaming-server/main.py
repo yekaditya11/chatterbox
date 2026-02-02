@@ -19,7 +19,7 @@ app.add_middleware(
 # This points to the 'voices' folder in the container/root
 VOICE_DIR = os.path.join(os.path.dirname(__file__), "voices")
 # The internal Docker URL for the TTS engine
-CHATTERBOX_URL = "http://tts-service:4123/v1/audio/speech/stream/upload"
+CHATTERBOX_URL = os.getenv("CHATTERBOX_URL", "http://tts-service:5123/v1/audio/speech/stream/upload")
 
 @app.get("/health")
 def health_check():

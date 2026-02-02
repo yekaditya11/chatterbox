@@ -3,7 +3,7 @@ services:
     image: travisvn/chatterbox-tts-api:latest
     container_name: chatterbox-engine
     ports:
-      - "4123:4123"
+      - "5123:5123"
     volumes:
       - chatterbox_models:/root/.cache/huggingface
     deploy:
@@ -27,7 +27,7 @@ services:
     depends_on:
       - tts-service
     environment:
-      - CHATTERBOX_URL=http://tts-service:4123/v1/audio/speech/stream/upload
+      - CHATTERBOX_URL=http://tts-service:5123/v1/audio/speech/stream/upload
     restart: unless-stopped
 
 volumes:
